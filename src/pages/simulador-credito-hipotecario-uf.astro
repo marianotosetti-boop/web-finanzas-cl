@@ -1,0 +1,39 @@
+---
+import CalculatorLayout from '../layouts/CalculatorLayout.astro';
+import MortgageUfClCalculator from '../components/calculators/MortgageUfClCalculator';
+
+const examples = [
+  {
+    title: 'Propiedad de 4.000 UF con 20% de pie a 25 años al 4,6% anual',
+    scenario: 'Se financian 3.200 UF mediante crédito hipotecario tradicional en Chile.',
+    result: 'Dividendo mensual cercano a 17,97 UF (~$691.800 CLP a UF $38.500), más seguros obligatorios.',
+  },
+];
+
+const faqs = [
+  {
+    question: '¿Por qué los créditos hipotecarios en Chile se calculan en UF?',
+    answer: 'La Unidad de Fomento (UF) se reajusta diariamente según el IPC publicado por el INE, permitiendo a bancos y mutuarias ofrecer plazos largos de 20 a 30 años con tasas reales más bajas.',
+  },
+  {
+    question: '¿Qué seguros adicionales cobra el banco en el dividendo?',
+    answer: 'Por ley se suman el seguro de desgravamen y el seguro de incendio y sismo, los cuales aumentan el dividendo final respecto a la cuota pura de capital e intereses.',
+  },
+];
+---
+<CalculatorLayout
+  calculatorId="hipoteca-uf-cl"
+  affiliateCategory="hipoteca"
+  seoTitle="Simulador Crédito Hipotecario en UF y CLP | FocoFinanciero Chile"
+  seoDescription="Calcula tu dividendo mensual en UF y pesos chilenos según el valor de la vivienda, porcentaje de pie, plazo y tasa anual en Chile."
+  h1="Simulador de Crédito Hipotecario en UF"
+  shortDescription="Proyecta tu dividendo mensual en UF y CLP con valor de la UF editable, desglose de capital vs. intereses y exportación en PDF."
+  canonicalPath="/simulador-credito-hipotecario-uf"
+  formulaTitle="Fórmula de amortización en UF"
+  formulaExplanation="El dividendo mensual en UF se calcula dividiendo la tasa anual en UF por 12 y aplicando la anualidad francesa sobre el monto financiado luego del pie."
+  formulaExpression="Dividendo UF = Monto_UF × [r × (1 + r)^n] / [(1 + r)^n − 1]"
+  examples={examples}
+  faqs={faqs}
+>
+  <MortgageUfClCalculator client:load />
+</CalculatorLayout>

@@ -1,0 +1,39 @@
+---
+import CalculatorLayout from '../layouts/CalculatorLayout.astro';
+import DigitalCardsClCalculator from '../components/calculators/DigitalCardsClCalculator';
+
+const examples = [
+  {
+    title: 'Ahorro cambiando de cuenta tradicional a cuenta digital $0 comisiones',
+    scenario: 'Usuario con $7.500 mensuales de mantención y $200.000 mensuales en compras en USD (streaming, viajes, Amazon) con 2,5% de comisión internacional.',
+    result: 'Ahorra $150.000 CLP al año entre mantención y recargos internacionales.',
+  },
+];
+
+const faqs = [
+  {
+    question: '¿Qué cobran los bancos tradicionales en Chile por compras internacionales?',
+    answer: 'Muchas tarjetas cobran entre un 1,5% y un 3,5% adicional por transacción internacional, además de diferencias en el tipo de cambio dólar observado vs. dólar tarjeta.',
+  },
+  {
+    question: '¿Las cuentas digitales en Chile están reguladas?',
+    answer: 'Sí, los bancos digitales y emisores de tarjetas de prepago autorizados operan bajo la supervisión de la Comisión para el Mercado Financiero (CMF).',
+  },
+];
+---
+<CalculatorLayout
+  calculatorId="tarjetas-chile-cl"
+  affiliateCategory="tarjetas"
+  seoTitle="Comparador de Tarjetas y Cuentas Digitales Chile | FocoFinanciero CL"
+  seoDescription="Calcula cuánto dinero ahorras al año usando cuentas digitales y tarjetas sin mantención ni comisión internacional en Chile."
+  h1="Comparador de Tarjetas y Cuentas Digitales"
+  shortDescription="Mide cuánto ahorras cada año en pesos chilenos evitando costos fijos de mantención y comisiones por compras en dólares."
+  canonicalPath="/comparador-tarjetas-cuentas-chile"
+  formulaTitle="Cálculo de ahorro anual en comisiones"
+  formulaExplanation="Sumamos 12 meses de mantención bancaria evitada más el porcentaje de comisión internacional ahorrado sobre tus compras anuales en moneda extranjera."
+  formulaExpression="Ahorro Anual = (Mantención × 12) + (Gasto USD en CLP × 12 × %Comisión)"
+  examples={examples}
+  faqs={faqs}
+>
+  <DigitalCardsClCalculator client:load />
+</CalculatorLayout>

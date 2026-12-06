@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0B1528"/>
+  <rect x="64" y="64" width="1072" height="502" rx="24" fill="#0F172A" stroke="#1E293B" stroke-width="2"/>
+  <rect x="110" y="120" width="76" height="76" rx="16" fill="#0284C7"/>
+  <path d="M126 172L142 154L154 164L172 142" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="172" cy="142" r="5" fill="#E11D48"/>
+  <text x="210" y="168" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800">FocoFinanciero</text>
+  <rect x="520" y="132" width="58" height="36" rx="18" fill="#E11D48"/>
+  <text x="535" y="157" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800">CL</text>
+  <text x="110" y="290" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="52" font-weight="800">Calculadoras Financieras</text>
+  <text x="110" y="355" fill="#38BDF8" font-family="system-ui, -apple-system, sans-serif" font-size="52" font-weight="800">para Chile (CLP y UF)</text>
+  <text x="110" y="435" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="28">Hipoteca UF · Depósitos a Plazo · Sueldo Líquido · CAE · APV</text>
+  <text x="110" y="510" fill="#64748B" font-family="system-ui, -apple-system, sans-serif" font-size="24">focofinancierocl.com</text>
+</svg>

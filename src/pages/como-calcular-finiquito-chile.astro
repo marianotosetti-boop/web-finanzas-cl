@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AffiliateComparisonBlock from '../components/AffiliateComparisonBlock.astro';
+import RateAlertCard from '../components/RateAlertCard.astro';
+---
+<BaseLayout
+  title="Cómo calcular tu finiquito paso a paso en Chile | FocoFinanciero CL"
+  description="Guía rápida para calcular indemnización por años de servicio (tope 11 años), mes de aviso y vacaciones proporcionales en Chile."
+  canonicalPath="/como-calcular-finiquito-chile"
+>
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <span class="inline-block px-3 py-1 rounded-full bg-sky-50 text-[#0284C7] text-xs font-bold uppercase tracking-wider mb-3">
+      Finiquito Laboral · Chile
+    </span>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-[#0B1528] mb-4">
+      Cómo calcular tu finiquito en Chile sin errores
+    </h1>
+    <p class="text-slate-600 mb-6 leading-relaxed">
+      Si terminas tu relación laboral bajo el Código del Trabajo chileno, revisa la indemnización por años de servicio (tope 11 años), el mes de aviso previo y tus vacaciones proporcionales pendientes.
+    </p>
+    <div class="mb-8">
+      <a
+        href="/calculadora-sueldo-liquido-finiquito"
+        class="inline-flex items-center px-6 py-3.5 rounded-xl bg-[#0284C7] hover:bg-sky-700 text-white font-bold text-sm transition-colors"
+      >
+        Abrir Calculadora de Sueldo Líquido y Finiquito →
+      </a>
+    </div>
+    <AffiliateComparisonBlock category="ahorro" title="Dónde resguardar tu finiquito en Chile" />
+    <RateAlertCard />
+  </section>
+</BaseLayout>

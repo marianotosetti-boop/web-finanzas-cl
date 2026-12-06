@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuideReadingProgress from '../../components/GuideReadingProgress.astro';
+import GuideKeyTakeaways from '../../components/GuideKeyTakeaways.astro';
+import GuideCalculatorCta from '../../components/GuideCalculatorCta.astro';
+import RateAlertCard from '../../components/RateAlertCard.astro';
+import AdSlot from '../../components/AdSlot.astro';
+---
+<BaseLayout
+  title="APV Régimen A vs. Régimen B en Chile: Guía SII | FocoFinanciero CL"
+  description="Aprende cuándo elegir APV Régimen A (bonificación estatal 15%) y cuándo Régimen B (rebaja tributaria) en Chile."
+  canonicalPath="/guias/apv-regimen-a-vs-b-chile"
+>
+  <GuideReadingProgress />
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <span class="text-xs font-bold uppercase tracking-wider text-[#0284C7]">Guía Previsional · Chile</span>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-[#0B1528] mt-2 mb-4">
+      APV Régimen A vs. Régimen B en Chile: ¿cuál te conviene?
+    </h1>
+    <p class="text-slate-600 text-base leading-relaxed">
+      El Ahorro Previsional Voluntario (APV) es una de las herramientas más eficientes en Chile para mejorar tu pensión futura y aprovechar incentivos fiscales de la Superintendencia de Pensiones y el SII.
+    </p>
+
+    <GuideKeyTakeaways
+      items={[
+        'Régimen A: El Estado aporta una bonificación anual del 15% de lo ahorrado, con tope de 6 UTM al año.',
+        'Régimen B: Rebajas el aporte de tu base imponible mensual o anual, ahorrando según tu tramo de Impuesto Único.',
+        'Regla práctica: Régimen A suele convenir hasta el tramo del 8%; Régimen B desde el tramo del 13,5% o 23% hacia arriba.',
+      ]}
+    />
+
+    <AdSlot slotId="guia-mid" />
+
+    <GuideCalculatorCta
+      title="Simula tu APV en Régimen A vs. Régimen B"
+      description="Ingresa tu aporte mensual, años a jubilar y tramo de impuesto."
+      href="/calculadora-apv-jubilacion"
+    />
+
+    <AdSlot slotId="guia-bottom" />
+    <RateAlertCard />
+  </article>
+</BaseLayout>

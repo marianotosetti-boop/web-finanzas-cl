@@ -1,0 +1,39 @@
+---
+import CalculatorLayout from '../layouts/CalculatorLayout.astro';
+import SalaryFiniquitoClCalculator from '../components/calculators/SalaryFiniquitoClCalculator';
+
+const examples = [
+  {
+    title: 'Sueldo bruto de $1.500.000 CLP con contrato indefinido',
+    scenario: 'Descuento estándar de AFP (11,44%), Salud Fonasa (7%) y Seguro de Cesantía (0,6%).',
+    result: 'Sueldo líquido aproximado de $1.202.000 CLP tras descuentos legales e impuesto único referencial.',
+  },
+];
+
+const faqs = [
+  {
+    question: '¿Cuál es el tope de indemnización por años de servicio en Chile?',
+    answer: 'Por regla general en el Código del Trabajo chileno, la indemnización por años de servicio por necesidades de la empresa (Art. 161) tiene un tope de 11 años (330 días de remuneración), salvo contratos anteriores al 14 de agosto de 1981.',
+  },
+  {
+    question: '¿Cuánto se descuenta por Seguro de Cesantía (AFC)?',
+    answer: 'En contratos indefinidos, el trabajador aporta un 0,6% de su remuneración imponible al Seguro de Cesantía. En contratos a plazo fijo, el aporte es íntegramente del empleador.',
+  },
+];
+---
+<CalculatorLayout
+  calculatorId="sueldo-finiquito-cl"
+  affiliateCategory="ahorro"
+  seoTitle="Calculadora de Sueldo Líquido y Finiquito Chile"
+  seoDescription="Calcula tu sueldo líquido en Chile descontando AFP, Fonasa/Isapre, AFC e Impuesto Único, y estima tu finiquito laboral con tope de 11 años."
+  h1="Calculadora de Sueldo Líquido y Finiquito"
+  shortDescription="Estima cuánto recibes líquido a fin de mes en Chile o cambia a la pestaña de Finiquito para proyectar años de servicio, mes de aviso y vacaciones."
+  canonicalPath="/calculadora-sueldo-liquido-finiquito"
+  formulaTitle="Descuentos legales y base de finiquito en Chile"
+  formulaExplanation="Al sueldo bruto imponible se le restan AFP, Salud (7% mínimo legal o plan Isapre), Seguro de Cesantía (0,6%) e Impuesto Único SII según tramo."
+  formulaExpression="Sueldo Líquido = Bruto − (AFP + Salud + AFC + Impuesto Único)"
+  examples={examples}
+  faqs={faqs}
+>
+  <SalaryFiniquitoClCalculator client:load />
+</CalculatorLayout>

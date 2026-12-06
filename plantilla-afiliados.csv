@@ -1,0 +1,5 @@
+id,nombre,categoria,tasaOBeneficio,requisitoClave,etiqueta,urlDestino,activo,estado,notas
+dap-chile-proximamente,Depósitos a Plazo y Cuentas Digitales Chile,ahorro,Comparativa DAP en CLP y UF,Entidades fiscalizadas por la CMF,Próximamente,#,false,proximamente,En evaluación comercial
+hipoteca-chile-proximamente,Mutuarias y Bancos Hipotecarios en UF,hipoteca,Simulación de tasas en UF,Pie desde 10% - 20%,Próximamente,#,false,proximamente,En evaluación comercial
+tarjetas-chile-proximamente,Tarjetas y Cuentas Digitales sin Comisión,tarjetas,$0 comisión internacional,Apertura 100% digital en Chile,Próximamente,#,false,proximamente,En evaluación comercial
+inversion-apv-proximamente,Plataformas de APV y Fondos Mutuos,inversion,Régimen A y Régimen B,Supervisado por CMF / SuperPensiones,Próximamente,#,false,proximamente,En evaluación comercial

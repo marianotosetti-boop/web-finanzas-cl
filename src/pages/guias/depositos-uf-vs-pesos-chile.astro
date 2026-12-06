@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuideReadingProgress from '../../components/GuideReadingProgress.astro';
+import GuideKeyTakeaways from '../../components/GuideKeyTakeaways.astro';
+import GuideCalculatorCta from '../../components/GuideCalculatorCta.astro';
+import RateAlertCard from '../../components/RateAlertCard.astro';
+import AdSlot from '../../components/AdSlot.astro';
+---
+<BaseLayout
+  title="Depósitos a Plazo en UF vs. Pesos en Chile | FocoFinanciero CL"
+  description="Descubre cuándo conviene invertir en un Depósito a Plazo en pesos chilenos o en UF según el plazo y las expectativas de IPC."
+  canonicalPath="/guias/depositos-uf-vs-pesos-chile"
+>
+  <GuideReadingProgress />
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <span class="text-xs font-bold uppercase tracking-wider text-[#0284C7]">Guía de Ahorro · Chile</span>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-[#0B1528] mt-2 mb-4">
+      Depósitos a Plazo en UF vs. Pesos en Chile: ¿cuál conviene?
+    </h1>
+    <p class="text-slate-600 text-base leading-relaxed">
+      Al tomar un Depósito a Plazo (DAP) en un banco chileno puedes elegir entre tasa nominal en pesos (por ejemplo a 30 o 90 días) o tasa real en Unidad de Fomento (UF), disponible generalmente desde 90 o 365 días.
+    </p>
+
+    <GuideKeyTakeaways
+      items={[
+        'El DAP en Pesos entrega certeza nominal a corto plazo (30 a 90 días) y suele renovarse automáticamente.',
+        'El DAP en UF garantiza mantener tu poder adquisitivo frente a la inflación (IPC) más un spread anual pactado.',
+        'Recuerda declarar los intereses reales percibidos en tu Operación Renta si superas los mínimos exentos del SII.',
+      ]}
+    />
+
+    <div className="space-y-4 text-slate-700 text-sm sm:text-base leading-relaxed">
+      <h2 class="text-xl font-extrabold text-[#0B1528] pt-4">¿Cuándo elegir DAP en UF?</h2>
+      <p>
+        Si proyectas mantener el dinero inmovilizado por 6 meses o 1 año y esperas una inflación anual superior a 3,5%, el DAP en UF suele proteger mejor tu capital real que renovar mensualmente en pesos cuando el Banco Central recorta la TPM.
+      </p>
+      <AdSlot slotId="guia-mid" />
+    </div>
+
+    <GuideCalculatorCta
+      title="Compara DAP en Pesos vs. UF en tiempo real"
+      description="Simula tu monto en CLP, plazo en días e IPC estimado."
+      href="/calculadora-depositos-plazo-fondos"
+    />
+
+    <AdSlot slotId="guia-bottom" />
+    <RateAlertCard />
+  </article>
+</BaseLayout>

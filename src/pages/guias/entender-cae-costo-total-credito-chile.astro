@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuideReadingProgress from '../../components/GuideReadingProgress.astro';
+import GuideKeyTakeaways from '../../components/GuideKeyTakeaways.astro';
+import GuideCalculatorCta from '../../components/GuideCalculatorCta.astro';
+import RateAlertCard from '../../components/RateAlertCard.astro';
+import AdSlot from '../../components/AdSlot.astro';
+---
+<BaseLayout
+  title="Entender el CAE y el Costo Total del Crédito en Chile | FocoFinanciero CL"
+  description="Qué es la Carga Anual Equivalente (CAE) regulada por la CMF y cómo usarla para elegir el crédito de consumo más barato en Chile."
+  canonicalPath="/guias/entender-cae-costo-total-credito-chile"
+>
+  <GuideReadingProgress />
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <span class="text-xs font-bold uppercase tracking-wider text-[#0284C7]">Guía de Crédito · Chile</span>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-[#0B1528] mt-2 mb-4">
+      Cómo entender el CAE y el Costo Total del Crédito (CTC) en Chile
+    </h1>
+    <p class="text-slate-600 text-base leading-relaxed">
+      Al cotizar un crédito de consumo en Chile, la tasa de interés mensual por sí sola puede ser engañosa si el banco agrega seguros caros o gastos operacionales. Por eso existe la Carga Anual Equivalente (CAE).
+    </p>
+
+    <GuideKeyTakeaways
+      items={[
+        'La CAE incluye intereses, seguros asociados, impuesto de timbres y gastos de administración en un solo porcentaje anual.',
+        'Siempre compara créditos por el mismo monto y el mismo número de cuotas usando el menor CAE y menor CTC.',
+        'Si el seguro de desgravamen es voluntario u ofrece mejor precio afuera, puedes cotizarlo por separado.',
+      ]}
+    />
+
+    <AdSlot slotId="guia-mid" />
+
+    <GuideCalculatorCta
+      title="Calcula tu cuota y CAE estimado"
+      description="Simula distintos montos, plazos y gastos asociados en pesos chilenos."
+      href="/calculadora-credito-consumo-cae"
+    />
+
+    <AdSlot slotId="guia-bottom" />
+    <RateAlertCard />
+  </article>
+</BaseLayout>

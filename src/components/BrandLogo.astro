@@ -1,0 +1,22 @@
+---
+export interface Props {
+  dark?: boolean;
+}
+const { dark = false } = Astro.props;
+---
+<a href="/" class="inline-flex items-center gap-2.5 group" aria-label="FocoFinanciero Chile - Inicio">
+  <span class="w-9 h-9 rounded-xl bg-[#0B1528] border border-white/10 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+      <path d="M4 17L10 11L14 14.5L20 7" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="20" cy="7" r="2.5" fill="#E11D48"/>
+    </svg>
+  </span>
+  <span class="flex items-center gap-1.5">
+    <span class={`font-extrabold tracking-tight text-lg ${dark ? 'text-white' : 'text-[#0B1528]'}`}>
+      Foco<span class="text-[#0284C7]">Financiero</span>
+    </span>
+    <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-[#E11D48] text-white">
+      CL
+    </span>
+  </span>
+</a>

@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuideReadingProgress from '../../components/GuideReadingProgress.astro';
+import GuideKeyTakeaways from '../../components/GuideKeyTakeaways.astro';
+import GuideCalculatorCta from '../../components/GuideCalculatorCta.astro';
+import RateAlertCard from '../../components/RateAlertCard.astro';
+import AdSlot from '../../components/AdSlot.astro';
+---
+<BaseLayout
+  title="Cómo bajar tu dividendo hipotecario en Chile | FocoFinanciero CL"
+  description="Estrategias prácticas para reducir tu dividendo hipotecario en UF en Chile: portabilidad financiera, prepagos y plazos."
+  canonicalPath="/guias/como-bajar-dividendo-hipotecario-chile"
+>
+  <GuideReadingProgress />
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <span class="text-xs font-bold uppercase tracking-wider text-[#0284C7]">Guía Hipotecaria · Chile</span>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-[#0B1528] mt-2 mb-4">
+      Cómo bajar tu dividendo hipotecario en Chile
+    </h1>
+    <p class="text-slate-600 text-base leading-relaxed">
+      Si contrataste tu crédito hipotecario con una tasa alta en UF, la Ley de Portabilidad Financiera y los prepagos parciales te permiten renegociar o trasladar tu deuda a mejores condiciones.
+    </p>
+
+    <GuideKeyTakeaways
+      items={[
+        'Comparar la CAE hipotecaria entre bancos y mutuarias permite detectar ahorros reales incluyendo seguros.',
+        'Un prepago parcial acortando plazo reduce drásticamente el total de intereses en UF.',
+        'La portabilidad financiera facilita cambiar de banco con costos notariales y de tasación reducidos.',
+      ]}
+    />
+
+    <AdSlot slotId="guia-mid" />
+
+    <GuideCalculatorCta
+      title="Simula tu nuevo dividendo en UF y CLP"
+      description="Prueba distintas tasas en UF y plazos para evaluar cuánto bajaría tu cuota mensual."
+      href="/simulador-credito-hipotecario-uf"
+    />
+
+    <AdSlot slotId="guia-bottom" />
+    <RateAlertCard />
+  </article>
+</BaseLayout>

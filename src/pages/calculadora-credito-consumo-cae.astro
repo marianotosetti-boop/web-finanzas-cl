@@ -1,0 +1,39 @@
+---
+import CalculatorLayout from '../layouts/CalculatorLayout.astro';
+import ConsumoCaeClCalculator from '../components/calculators/ConsumoCaeClCalculator';
+
+const examples = [
+  {
+    title: 'Crédito de consumo de $4.000.000 CLP a 24 cuotas al 1,65% mensual',
+    scenario: 'Incluye 1,8% referencial de impuesto de timbres y estampillas / seguros.',
+    result: 'Cuota mensual aproximada de $207.200 CLP y Costo Total del Crédito (CTC) cercano a $4.972.800 CLP.',
+  },
+];
+
+const faqs = [
+  {
+    question: '¿Qué es el CAE y por qué es más útil que mirar solo la tasa mensual?',
+    answer: 'La Carga Anual Equivalente (CAE) expresa en un solo porcentaje anual todos los costos del crédito: intereses, impuesto de timbres, gastos operacionales y seguros asociados. Para comparar dos bancos al mismo monto y plazo, elige siempre el menor CAE.',
+  },
+  {
+    question: '¿Qué es el Costo Total del Crédito (CTC)?',
+    answer: 'Es la suma exacta en pesos chilenos de todas las cuotas que terminarás pagando al finalizar el préstamo.',
+  },
+];
+---
+<CalculatorLayout
+  calculatorId="consumo-cae-cl"
+  affiliateCategory="ahorro"
+  seoTitle="Simulador de Crédito de Consumo y CAE en Chile | FocoFinanciero CL"
+  seoDescription="Calcula la cuota mensual, la Carga Anual Equivalente (CAE) y el Costo Total del Crédito (CTC) para préstamos de consumo en Chile."
+  h1="Simulador de Crédito de Consumo y CAE"
+  shortDescription="Evalúa tu cuota mensual en pesos chilenos, estima la Carga Anual Equivalente (CAE) y mide el Costo Total del Crédito antes de firmar."
+  canonicalPath="/calculadora-credito-consumo-cae"
+  formulaTitle="Cálculo de cuota y Carga Anual Equivalente (CAE)"
+  formulaExplanation="El capital más gastos iniciales se amortiza con la tasa mensual pactada. La CAE anualiza tanto el interés como los gastos asociados al crédito."
+  formulaExpression="CTC = Cuota Mensual × Número de Cuotas"
+  examples={examples}
+  faqs={faqs}
+>
+  <ConsumoCaeClCalculator client:load />
+</CalculatorLayout>

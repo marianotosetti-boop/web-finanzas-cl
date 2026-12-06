@@ -1,0 +1,84 @@
+---
+import { siteConfig } from '../config/site.config';
+---
+<section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm my-8 no-print">
+  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+    <div class="max-w-xl">
+      <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0284C7] mb-1.5">
+        <span class="w-2 h-2 rounded-full bg-[#E11D48]"></span>
+        Alertas de tasas Chile
+      </div>
+      <h3 class="text-lg font-extrabold text-[#0B1528]">
+        Recibe alertas cuando cambien las tasas y la UF en Chile
+      </h3>
+      <p class="text-sm text-slate-600 mt-1">
+        Te avisamos cuando el Banco Central mueva la TPM o cambien las tasas de Depósitos a Plazo, créditos hipotecarios en UF y cuentas digitales.
+      </p>
+    </div>
+
+    <form id="rate-alert-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
+      <input
+        type="email"
+        id="rate-alert-email"
+        required
+        placeholder="tu@correo.cl"
+        class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0284C7] min-w-[200px]"
+      />
+      <select
+        id="rate-alert-topic"
+        class="px-3 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-[#0284C7]"
+      >
+        <option value="Depósitos a Plazo y UF">Depósitos a Plazo y UF</option>
+        <option value="Hipotecas en UF">Hipotecas en UF</option>
+        <option value="APV y Tarjetas">APV y Tarjetas</option>
+      </select>
+      <button
+        type="submit"
+        class="px-4 py-2.5 rounded-xl bg-[#0284C7] hover:bg-sky-700 text-white text-sm font-bold transition-colors cursor-pointer shrink-0"
+      >
+        Avisarme
+      </button>
+    </form>
+  </div>
+  <p id="rate-alert-msg" class="hidden text-xs font-semibold text-sky-700 mt-3"></p>
+</section>
+
+<script is:inline define:vars={{ webhookUrl: siteConfig.rateAlertWebhookUrl }}>
+  (function () {
+    const form = document.getElementById('rate-alert-form');
+    const emailInput = document.getElementById('rate-alert-email');
+    const topicSelect = document.getElementById('rate-alert-topic');
+    const msgEl = document.getElementById('rate-alert-msg');
+    if (!form || !emailInput || !topicSelect || !msgEl) return;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = emailInput.value.trim();
+      const topic = topicSelect.value;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        msgEl.textContent = 'Por favor ingresa un correo electrónico válido.';
+        msgEl.className = 'text-xs font-semibold text-rose-600 mt-3';
+        return;
+      }
+
+      try {
+        localStorage.setItem('ff_cl_rate_alert', JSON.stringify({ email, topic, savedAt: new Date().toISOString() }));
+      } catch {}
+
+      if (webhookUrl) {
+        try {
+          await fetch(webhookUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, topic, country: 'CL', source: window.location.pathname }),
+          });
+        } catch {}
+      }
+
+      msgEl.textContent = '¡Listo! Te avisaremos ante cambios relevantes de tasas en Chile (' + topic + ').';
+      msgEl.className = 'text-xs font-semibold text-sky-700 mt-3';
+      emailInput.value = '';
+    });
+  })();
+</script>

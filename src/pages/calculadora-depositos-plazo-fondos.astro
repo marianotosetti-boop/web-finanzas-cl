@@ -1,0 +1,39 @@
+---
+import CalculatorLayout from '../layouts/CalculatorLayout.astro';
+import DapFondosClCalculator from '../components/calculators/DapFondosClCalculator';
+
+const examples = [
+  {
+    title: 'Inversión de $5.000.000 CLP a 90 días: DAP Pesos vs. DAP en UF',
+    scenario: 'Comparación entre un DAP nominal al 0,42% mensual frente a un DAP en UF + 1,8% con IPC anual estimado de 3,8%.',
+    result: 'A plazos cortos suele mandar la tasa nominal de 30 días renovable; a 180-365 días la UF protege mejor ante sorpresas inflacionarias.',
+  },
+];
+
+const faqs = [
+  {
+    question: '¿Los Depósitos a Plazo en Chile tienen garantía estatal?',
+    answer: 'Los depósitos a plazo en bancos chilenos cuentan con garantía estatal a los depósitos (hasta 200 UF por banco y 400 UF en el sistema financiero por año calendario, según normativa vigente CMF).',
+  },
+  {
+    question: '¿Qué diferencia hay entre un DAP renovable y un Fondo Mutuo Money Market?',
+    answer: 'El DAP fija una tasa conocida al vencimiento pero bloquea el rescate anticipado; el fondo mutuo de deuda de corto plazo ofrece liquidez en 24-48 horas hábiles con rentabilidad variable.',
+  },
+];
+---
+<CalculatorLayout
+  calculatorId="dap-fondos-cl"
+  affiliateCategory="ahorro"
+  seoTitle="Calculadora de Depósitos a Plazo (DAP) y Fondos Mutuos Chile"
+  seoDescription="Simula cuánto rinde un Depósito a Plazo en pesos o UF frente a Fondos Mutuos y cuentas remuneradas en Chile."
+  h1="Calculadora de Depósitos a Plazo y Fondos"
+  shortDescription="Compara el rendimiento proyectado en pesos chilenos entre DAP nominal en CLP, DAP reajustable en UF y fondos mutuos de renta fija."
+  canonicalPath="/calculadora-depositos-plazo-fondos"
+  formulaTitle="Cálculo de interés compuesto por periodo"
+  formulaExplanation="Los DAP en pesos capitalizan sobre periodos base de 30 días, mientras que los DAP en UF combinan la tasa real pactada más la variación del IPC del periodo."
+  formulaExpression="Tasa Nominal UF = (1 + Tasa_UF) × (1 + IPC) − 1"
+  examples={examples}
+  faqs={faqs}
+>
+  <DapFondosClCalculator client:load />
+</CalculatorLayout>

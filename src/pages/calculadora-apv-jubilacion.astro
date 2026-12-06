@@ -1,0 +1,39 @@
+---
+import CalculatorLayout from '../layouts/CalculatorLayout.astro';
+import ApvRetirementClCalculator from '../components/calculators/ApvRetirementClCalculator';
+
+const examples = [
+  {
+    title: 'APV de $100.000 CLP mensuales durante 20 años al 6% real anual',
+    scenario: 'Comparación entre recibir la bonificación estatal del 15% (Régimen A) vs. rebajar base imponible (Régimen B).',
+    result: 'En Régimen A sumas el 15% estatal cada año al fondo; si estás en tramos altos de impuesto (desde 13,5%-23%), el Régimen B suele generar mayor ahorro tributario.',
+  },
+];
+
+const faqs = [
+  {
+    question: '¿Cuándo conviene el APV Régimen A vs. el Régimen B?',
+    answer: 'En general, el Régimen A (bonificación fiscal del 15% con tope anual de 6 UTM) conviene a quienes tributan en tramos bajos (exento, 4% u 8%). El Régimen B conviene en tramos medios-altos (desde 13,5% o 23% hacia arriba) al rebajar directamente el impuesto a la renta.',
+  },
+  {
+    question: '¿Puedo retirar mi APV antes de jubilar?',
+    answer: 'Sí, pero en Régimen A pierdes la bonificación fiscal del 15% proporcional al retiro, y en Régimen B el retiro paga un impuesto único más un recargo legal.',
+  },
+];
+---
+<CalculatorLayout
+  calculatorId="apv-jubilacion-cl"
+  affiliateCategory="inversion"
+  seoTitle="Simulador de APV Chile: Régimen A vs. Régimen B | FocoFinanciero CL"
+  seoDescription="Compara cuánto acumulas con Ahorro Previsional Voluntario (APV) en Chile eligiendo entre Régimen A (bonificación 15%) y Régimen B."
+  h1="Simulador de APV: Régimen A vs. Régimen B"
+  shortDescription="Proyecta tu ahorro previsional voluntario en Chile y compara el impacto de la bonificación fiscal del 15% frente a la rebaja tributaria del SII."
+  canonicalPath="/calculadora-apv-jubilacion"
+  formulaTitle="Cálculo de acumulación APV con aporte estatal"
+  formulaExplanation="El Régimen A suma hasta un 15% del aporte anual como bonificación fiscal (tope 6 UTM/año), capitalizándose junto con tus aportes mensuales."
+  formulaExpression="Bonificación Régimen A = min(15% × Aporte Anual, 6 UTM)"
+  examples={examples}
+  faqs={faqs}
+>
+  <ApvRetirementClCalculator client:load />
+</CalculatorLayout>
