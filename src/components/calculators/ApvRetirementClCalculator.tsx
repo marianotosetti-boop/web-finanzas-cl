@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { formatCurrency } from '../../utils/formatters';
 import BreakdownBar, { ComparisonBars } from '../charts/BreakdownBar';
+import EvolutionChart from './EvolutionChart';
 
 export default function ApvRetirementClCalculator() {
   const [monthlyApv, setMonthlyApv] = useState(100000);
@@ -137,6 +138,34 @@ export default function ApvRetirementClCalculator() {
             { label: 'Régimen B: Rebaja impuesto SII', value: result.totalTaxSavedB, color: '#E11D48' },
           ]}
           formatValue={formatCurrency}
+        />
+      </div>
+
+      <div className="lg:col-span-12">
+        <EvolutionChart
+          title={`Crecimiento acumulado APV Régimen A a ${years} años`}
+          principalLabel="Tus aportes"
+          interestLabel="Bonificación + rentabilidad"
+          principalColor="#334155"
+          interestColor="#0284C7"
+          formatValue={formatCurrency}
+          data={(() => {
+            const r = Math.pow(1 + annualReturn / 100, 1 / 12) - 1;
+            const annualStateBonus = Math.min(monthlyApv * 12 * 0.15, 400000);
+            const monthlyBonus = annualStateBonus / 12;
+            let balA = 0;
+            const yearly: { year: number; principal: number; interest: number }[] = [];
+            for (let y = 1; y <= years; y++) {
+              for (let m = 0; m < 12; m++) {
+                balA = (balA + monthlyApv + monthlyBonus) * (1 + r);
+              }
+              const contrib = monthlyApv * 12 * y;
+              yearly.push({ year: y, principal: contrib, interest: Math.max(0, balA - contrib) });
+            }
+            return yearly
+              .filter((_, idx, arr) => arr.length <= 10 || idx % Math.ceil(arr.length / 8) === 0 || idx === arr.length - 1)
+              .map((row) => ({ label: `Año ${row.year}`, principal: row.principal, interest: row.interest }));
+          })()}
         />
       </div>
     </div>

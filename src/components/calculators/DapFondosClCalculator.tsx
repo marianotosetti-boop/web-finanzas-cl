@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { formatCurrency, formatPercent } from '../../utils/formatters';
 import BreakdownBar, { ComparisonBars } from '../charts/BreakdownBar';
+import EvolutionChart from './EvolutionChart';
 
 export default function DapFondosClCalculator() {
   const [amount, setAmount] = useState(5000000);
@@ -181,6 +182,33 @@ export default function DapFondosClCalculator() {
             { label: 'Fondo Mutuo / Cuenta', value: result.fundGain, color: '#E11D48' },
           ]}
           formatValue={formatCurrency}
+        />
+      </div>
+
+      <div className="lg:col-span-12">
+        <EvolutionChart
+          title={`Proyección hasta ${days} días (${result.winner})`}
+          principalLabel="Capital inicial"
+          interestLabel="Ganancia acumulada"
+          principalColor="#334155"
+          interestColor="#0284C7"
+          formatValue={formatCurrency}
+          data={[1, 2, 3, 4, 5, 6].map((step) => {
+            const d = Math.max(1, Math.round((days * step) / 6));
+            const yr = d / 365;
+            const p30 = d / 30;
+            const gain =
+              result.winner === 'DAP en UF'
+                ? amount * (Math.pow(1 + result.dapUfEffective / 100, yr) - 1)
+                : result.winner === 'Fondo Mutuo'
+                  ? amount * (Math.pow(1 + fundAnnualRate / 100, yr) - 1)
+                  : amount * (Math.pow(1 + dapMonthlyRate / 100, p30) - 1);
+            return {
+              label: `${d} d`,
+              principal: amount,
+              interest: Math.max(0, gain),
+            };
+          })}
         />
       </div>
     </div>

@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { formatCurrency, formatUF, formatPercent } from '../../utils/formatters';
 import BreakdownBar from '../charts/BreakdownBar';
+import EvolutionChart from './EvolutionChart';
 
 export default function MortgageUfClCalculator() {
   const [propertyUf, setPropertyUf] = useState(4000);
@@ -165,6 +166,34 @@ export default function MortgageUfClCalculator() {
             { label: 'Intereses totales', value: result.totalInterestClp, color: '#E11D48' },
           ]}
           formatValue={formatCurrency}
+        />
+      </div>
+
+      <div className="lg:col-span-12">
+        <EvolutionChart
+          title="Evolución anual del saldo insoluto e intereses (en CLP de hoy)"
+          principalLabel="Saldo pendiente"
+          interestLabel="Interés anual"
+          principalColor="#0284C7"
+          interestColor="#E11D48"
+          formatValue={formatCurrency}
+          data={(() => {
+            const monthlyRate = annualRate / 100 / 12;
+            let balUf = result.loanUf;
+            const yearly: { year: number; principal: number; interest: number }[] = [];
+            for (let y = 1; y <= years; y++) {
+              let yrIntUf = 0;
+              for (let m = 0; m < 12; m++) {
+                const i = balUf * monthlyRate;
+                yrIntUf += i;
+                balUf = Math.max(0, balUf - Math.max(0, result.dividendUf - i));
+              }
+              yearly.push({ year: y, principal: balUf * ufValue, interest: yrIntUf * ufValue });
+            }
+            return yearly
+              .filter((_, idx, arr) => arr.length <= 10 || idx % Math.ceil(arr.length / 8) === 0 || idx === arr.length - 1)
+              .map((row) => ({ label: `Año ${row.year}`, principal: row.principal, interest: row.interest }));
+          })()}
         />
       </div>
     </div>
